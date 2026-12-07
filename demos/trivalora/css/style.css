@@ -82,3 +82,4 @@ input,select,textarea{font:inherit;font-weight:500;padding:.8rem .95rem;border:1
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .ctabar{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:var(--r);padding:1.6rem 2rem}.ctabar h3{color:#fff;font-size:1.3rem}.ctabar p{margin:.3rem 0 0;color:#c9d8e6}
+@media(max-width:560px){.cmp{min-width:0}.cmp th,.cmp td{padding:.7rem .55rem;font-size:.82rem}.cmp thead th{font-size:.65rem}}
