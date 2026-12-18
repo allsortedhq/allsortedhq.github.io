@@ -83,3 +83,33 @@ input,select,textarea{font:inherit;font-weight:500;padding:.8rem .95rem;border:1
 
 .ctabar{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:var(--r);padding:1.6rem 2rem}.ctabar h3{color:#fff;font-size:1.3rem}.ctabar p{margin:.3rem 0 0;color:#c9d8e6}
 @media(max-width:560px){.cmp{min-width:0}.cmp th,.cmp td{padding:.7rem .55rem;font-size:.82rem}.cmp thead th{font-size:.65rem}}
+
+/* ---------- animations (subtle, respects reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference){
+ .hero>picture{position:absolute;inset:0;display:block;overflow:hidden}
+ .hero-bg{animation:kb 26s ease-in-out infinite alternate;will-change:transform;backface-visibility:hidden}
+ @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate3d(-1.2%,-1%,0)}}
+ .hero-in .eyebrow,.hero-in h1,.hero-in .lead,.hero-in .cta-row{animation:heroIn 1s cubic-bezier(.22,.61,.36,1) both}
+ .hero-in h1{animation-delay:.12s}.hero-in .lead{animation-delay:.26s}.hero-in .cta-row{animation-delay:.4s}
+ .facts{animation:heroIn .9s cubic-bezier(.22,.61,.36,1) .6s both}
+ @keyframes heroIn{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+ /* scroll reveals: hidden state only applies when JS is running (html.anim) */
+ html.anim .rv{opacity:0;translate:0 26px;transition:opacity .8s cubic-bezier(.22,.61,.36,1),translate .8s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
+ html.anim .rv.in{opacity:1;translate:0 0}
+ html.anim .rv.in.done{translate:none;transition-delay:0s}
+ .wa-float{animation:floaty 4.5s ease-in-out 2.5s infinite}
+ @keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -5px}}
+ .hdr{transition:background-color .3s,box-shadow .3s,border-color .3s}
+}
+@media (prefers-reduced-motion: no-preference) and (hover:hover){
+ .btn{transition:transform .25s cubic-bezier(.22,.61,.36,1),background .2s,box-shadow .25s}
+ .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(106,163,15,.95)}
+ .btn-ghost:hover{box-shadow:none}
+ .pcard,.ccard,.tile{transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s}
+ .pcard:hover,.ccard:hover,.tile:hover{transform:translateY(-5px);box-shadow:0 18px 36px -16px rgba(1,40,72,.3)}
+ .pimg img,.cimg img{transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+ .pcard:hover .pimg img,.ccard:hover .cimg img{transform:scale(1.04)}
+ .wa-float:hover{transform:translateY(-3px)}
+}
+.hdr.scrolled{background:rgba(255,255,255,.98);box-shadow:0 6px 22px -14px rgba(1,40,72,.35)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
