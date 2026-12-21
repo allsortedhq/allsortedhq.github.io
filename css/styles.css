@@ -1157,7 +1157,7 @@ h3 {
 /* 4 cards: clean 2x2 on desktop/tablet, 1 column on phones */
 .work-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
   margin-top: 2rem;
 }
@@ -1230,6 +1230,9 @@ h3 {
   margin: 1.5rem 0 0;
   color: var(--muted);
   font-size: 0.92rem;
+}
+@media (max-width: 1080px) {
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 720px) {
   .work-grid { grid-template-columns: 1fr; }
