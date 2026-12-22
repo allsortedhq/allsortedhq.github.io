@@ -9,7 +9,7 @@ document.getElementById('qform').addEventListener('submit',function(e){
  t+='Me interesa: '+v('p')+'\n';
  if(v('c'))t+='Comuna/localidad: '+v('c')+'\n';
  if(v('m'))t+='Detalle: '+v('m');
- window.open('https://wa.me/56992211072?text='+encodeURIComponent(t),'_blank','noopener');
+ window.open('https://wa.me/56958394866?text='+encodeURIComponent(t),'_blank','noopener');
 });
 })();
 
