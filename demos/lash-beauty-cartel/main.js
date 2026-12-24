@@ -59,4 +59,10 @@
     var row=document.querySelector('.hours tr[data-day="'+map[wd]+'"]');
     if(row)row.classList.add('today');
   }catch(e){}
+
+  // Mobile sticky booking button: show only after the hero booking button scrolls away
+  var mb=document.querySelector('.mobile-book'), heroBtn=document.querySelector('.hero .btn');
+  if(mb&&heroBtn&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(en){mb.classList.toggle('show',!en[0].isIntersecting&&en[0].boundingClientRect.top<0);}).observe(heroBtn);
+  }else if(mb){mb.classList.add('show');}
 })();
